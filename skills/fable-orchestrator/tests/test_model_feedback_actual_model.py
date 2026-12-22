@@ -10,8 +10,8 @@ from pathlib import Path
 from support import feedback
 
 SESSION_ID = "session-actual-model-1"
-OPUS_ID = "claude-opus-5-5"
-SONNET_ID = "claude-sonnet-5-5"
+OPUS_ID = "claude-opus-5-6"
+SONNET_ID = "claude-sonnet-5-6"
 HAIKU_ID = "claude-haiku-5-5"
 SYNTHETIC_ID = "<synthetic>"
 OLDER_SONNET_ID = "claude-sonnet-4-5"
@@ -97,10 +97,10 @@ class ActualModelTests(unittest.TestCase):
 
     def test_dated_model_id_does_not_match_the_expected_id(self):
         with session_tree() as (root, subagents):
-            write_subagent(subagents, "agent-1", models=["claude-opus-5-5-20260101"])
+            write_subagent(subagents, "agent-1", models=["claude-opus-5-6-20260101"])
             alias, reason, _, err = detect(root, expected=OPUS_ID)
             self.assertEqual(alias, "unknown")
-            self.assertIn("does not match expected claude-opus-5-5", reason)
+            self.assertIn("does not match expected claude-opus-5-6", reason)
             self.assertIn("actual-model unknown:", err)
 
     def test_alias_is_returned_without_an_expected_model_id(self):
@@ -138,7 +138,7 @@ class ActualModelTests(unittest.TestCase):
                     root, agent_type="sonnet-executor", expected=feedback.SONNET_MODEL_ID
                 )
                 self.assertEqual(alias, "unknown")
-                self.assertIn("does not match expected claude-sonnet-5-5", reason)
+                self.assertIn("does not match expected claude-sonnet-5-6", reason)
                 self.assertIn("actual-model unknown:", err)
 
     def test_top_level_model_field_is_read(self):

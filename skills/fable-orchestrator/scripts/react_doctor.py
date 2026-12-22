@@ -16,7 +16,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-PINNED_NPX_SPEC = "react-doctor@0.9.12"
+PINNED_NPX_SPEC = "react-doctor@0.9.22"
 VERSION_PATTERN = re.compile(r"\b(?:v)?(\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?)\b")
 NETWORK_SCRIPT = re.compile(
     r"(?:\b(?:npx|pnpx|bunx|dlx)\b|\b(?:npm|bun)\s+(?:exec|x)\b|@latest)"

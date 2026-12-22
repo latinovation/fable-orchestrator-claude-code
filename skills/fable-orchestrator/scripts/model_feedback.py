@@ -16,9 +16,9 @@ from pathlib import Path
 
 DEFAULT_PATH = Path.home() / ".claude" / "model-routing" / "history.jsonl"
 FABLE_MODEL_ID = "claude-fable-5-2"
-OPUS_MODEL_ID = "claude-opus-5-5"
+OPUS_MODEL_ID = "claude-opus-5-6"
 HAIKU_MODEL_ID = "claude-haiku-5-5"
-SONNET_MODEL_ID = "claude-sonnet-5-5"
+SONNET_MODEL_ID = "claude-sonnet-5-6"
 EXPECTED_MODEL_IDS = {
     "fable-planner": FABLE_MODEL_ID,
     "fable-auditor": FABLE_MODEL_ID,

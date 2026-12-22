@@ -1,8 +1,8 @@
 ---
 name: sonnet-executor
-description: Sonnet 5.5 implementation agent for routine and complex plans without a hard Opus trigger.
+description: Sonnet 5.6 implementation agent for routine and complex plans without a hard Opus trigger.
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 maxTurns: 48
 ---
 

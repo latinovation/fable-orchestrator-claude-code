@@ -1,12 +1,12 @@
 # Fable Orchestrator for Claude Code
 
-Portable export updated on 2026-11-09. It contains the skill, four global agents, deterministic helpers, and regression tests. It does not contain routing history, transcripts, project code, caches, snapshots, or credentials.
+Portable export updated on 2026-12-21. It contains the skill, four global agents, deterministic helpers, and regression tests. It does not contain routing history, transcripts, project code, caches, snapshots, or credentials.
 
 Licensed under the [MIT License](LICENSE).
 
 ## Requirements
 
-- Claude Code with access to `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-haiku-5-5`.
+- Claude Code with access to `claude-fable-5-2`, `claude-opus-5-6`, `claude-sonnet-5-6`, and `claude-haiku-5-5`.
 - Python 3.10 or newer.
 - Node/npm only if the user approves the pinned React Doctor fallback.
 
@@ -57,13 +57,13 @@ The two package-only checks (exact `agents/` contents and this README) skip ther
 /fable-orchestrator <task>
 ```
 
-The skill is explicit-only. Fable 5.2 orchestrates, plans, verifies, and audits; Haiku 5.5, Sonnet 5.5 or Opus
-5.5 implements according to risk. Sonnet 5.5 is the default executor for `routine` work and for
-`complex` work without a hard Opus trigger; Opus 5.5 is mandatory when a hard trigger applies
+The skill is explicit-only. Fable 5.2 orchestrates, plans, verifies, and audits; Haiku 5.5, Sonnet 5.6 or Opus
+5.6 implements according to risk. Sonnet 5.6 is the default executor for `routine` work and for
+`complex` work without a hard Opus trigger; Opus 5.6 is mandatory when a hard trigger applies
 (architecture, data model or migration, auth, security, privacy, concurrency, money-sensitive logic,
 cross-cutting refactoring, unresolved ambiguity, unverifiable behavior, or long-horizon work), and
 file count alone never selects the model. React Doctor prefers an existing local installation. Its
-network fallback requires approval and is pinned to `react-doctor@0.9.12`.
+network fallback requires approval and is pinned to `react-doctor@0.9.22`.
 
 A verification-only request follows the same workflow: the planner still emits an executor token and
 one executor runs the checks, writing only inside the session scratchpad. Such a run is recorded with
@@ -90,6 +90,11 @@ one executor runs the checks, writing only inside the session scratchpad. Such a
   ambiguous result must block acceptance instead of guessing.
 
 ## Changelog
+
+### 2026-12-21
+
+- Opus 5.5 to Opus 5.6 and Sonnet 5.5 to Sonnet 5.6: `opus-executor`, `sonnet-executor`, the routing rules, `OPUS_MODEL_ID` and `SONNET_MODEL_ID` now pin `claude-opus-5-6` and `claude-sonnet-5-6`. Fable 5.2 and Haiku 5.5 unchanged; 109 tests.
+- The pinned React Doctor fallback moves from 0.9.12 to 0.9.22.
 
 ### 2026-11-09
 

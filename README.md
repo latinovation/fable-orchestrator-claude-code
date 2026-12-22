@@ -95,6 +95,8 @@ one executor runs the checks, writing only inside the session scratchpad. Such a
 
 - Opus 5.5 to Opus 5.6 and Sonnet 5.5 to Sonnet 5.6: `opus-executor`, `sonnet-executor`, the routing rules, `OPUS_MODEL_ID` and `SONNET_MODEL_ID` now pin `claude-opus-5-6` and `claude-sonnet-5-6`. Fable 5.2 and Haiku 5.5 unchanged; 109 tests.
 - The pinned React Doctor fallback moves from 0.9.12 to 0.9.22.
+- Executors run targeted tests and the full suite once, map every acceptance criterion to evidence before reporting, and may dispute an audit finding with evidence, which the orchestrator checks and a fresh auditor judges.
+- `fable-planner` gives Opus and Sonnet outcomes, constraints, and checks rather than step-by-step instructions; Haiku plans stay prescriptive. Reference images are passed by path.
 
 ### 2026-11-09
 

@@ -36,7 +36,7 @@ Orchestrate `$ARGUMENTS`; never implement in the main conversation. If the argum
 
    Omit `--base` outside Git. The wrapper prefers a non-downloading project script, local binary, or installed command. If none exists, ask before retrying with `--allow-pinned-npx`; that fallback is pinned and may download a package. If unavailable or declined, continue with React Doctor marked `not-run`.
 5. Run `model_feedback.py summary --exclude-run-id <run-id>` and include the complete output under `HISTORICAL ROUTING EVIDENCE` for `fable-planner`.
-6. Delegate the original request, constraints, repository evidence, and history to `fable-planner`, without a model override. Require its classification, controlled tags, plan, and exact final routing token.
+6. Delegate the original request, constraints, repository evidence, paths of any reference images, and history to `fable-planner`, without a model override. Require its classification, controlled tags, plan, and exact final routing token.
 7. Confirm the planner runtime model:
 
    ```bash
@@ -44,7 +44,7 @@ Orchestrate `$ARGUMENTS`; never implement in the main conversation. If the argum
    ```
 
    It must return `fable`; otherwise record a planner-stage fallback and stop. `actual-model` prints the reason for `unknown` on stderr; quote it in the blocked report.
-8. Delegate the plan and original request to exactly one executor:
+8. Delegate the plan, original request, and paths of any reference images to exactly one executor. If a requirement changes later, send the change itself, state that everything not mentioned stays as is, and point to the existing acceptance criteria instead of rewriting them:
    - `EXECUTION: haiku` -> `haiku-executor`
    - `EXECUTION: sonnet` -> `sonnet-executor`
    - `EXECUTION: opus` -> `opus-executor`
@@ -57,7 +57,7 @@ Orchestrate `$ARGUMENTS`; never implement in the main conversation. If the argum
 
     Only a comparable same-version result may supply a score delta. New finding fingerprints, not repository-wide debt, determine regression.
 11. Delegate the request, plan, starting status, current diff, runtime-confirmed models, checks, repair history, and React Doctor comparison to a fresh `fable-auditor`. The auditor is statically read-only and receives evidence rather than Bash access.
-12. Confirm `fable-auditor` with `actual-model --expected-model-id claude-fable-5-2`; require `fable`. `actual-model` prints the reason for `unknown` on stderr; quote it in the blocked report. On `FIX_REQUIRED`, send only concrete findings to the same selected executor model, rerun affected checks and React Doctor, then use a fresh auditor. Allow at most two repair cycles. `BLOCKED` ends the run: record it with `fallback --run-id <run-id> --stage auditor --outcome blocked` (never `record`). An unresolved second repair is recorded with `record` using the auditor's `PERFORMANCE_JSON` (`outcome: fix_required`). Neither may claim success.
+12. Confirm `fable-auditor` with `actual-model --expected-model-id claude-fable-5-2`; require `fable`. `actual-model` prints the reason for `unknown` on stderr; quote it in the blocked report. On `FIX_REQUIRED`, send only concrete findings to the same selected executor model, rerun affected checks and React Doctor, then use a fresh auditor. If the executor disputes a finding with evidence, check that evidence yourself and pass both sides to the fresh auditor; never drop a finding on the executor's word alone. Allow at most two repair cycles. `BLOCKED` ends the run: record it with `fallback --run-id <run-id> --stage auditor --outcome blocked` (never `record`). An unresolved second repair is recorded with `record` using the auditor's `PERFORMANCE_JSON` (`outcome: fix_required`). Neither may claim success.
 13. Record the final `PERFORMANCE_JSON`, overriding self-reported runtime models with transcript evidence:
 
     ```bash
